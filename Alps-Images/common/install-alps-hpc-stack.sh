@@ -48,6 +48,33 @@ remove_efa() {
     ldconfig
 }
 
+neutralize_base_mpi() {
+    # The NGC base image ships an HPC-X stack at /usr/local/mpi (and friends)
+    # built against OMPI 4's internal hwloc/PMIx. When we rebuild OMPI 5 into
+    # /opt/hpcx/ompi, downstream link steps can drag in /usr/local/mpi's
+    # libpmix.so.2 alongside OMPI 5's libopen-pal, which causes:
+    #   undefined reference to `opal_hwloc201_hwloc_topology_set_flags`
+    # Remove the base stack and any ld.so / env hooks that reference it.
+    rm -rf /usr/local/mpi /usr/local/ucx /usr/local/ucc /usr/local/hcoll \
+           /usr/local/sharp /usr/local/nvshmem /opt/hpcx /opt/hpcx-* 2>/dev/null || true
+    for f in /etc/ld.so.conf.d/*.conf; do
+        [[ -f "$f" ]] || continue
+        if grep -Eq '/usr/local/(mpi|ucx|ucc|hcoll|sharp|nvshmem)|/opt/hpcx' "$f"; then
+            echo "Removing ld.so.conf.d entry: $f"
+            rm -f "$f"
+        fi
+    done
+    # Drop any preset env that points at the old stack so subsequent builds
+    # (and this shell) don't relink against it.
+    unset OPAL_PREFIX PMIX_INSTALL_PREFIX PMIX_HOME MPI_HOME MPI_ROOT \
+          HPCX_DIR HPCX_HOME HPCX_MPI_DIR HPCX_UCX_DIR HPCX_UCC_DIR \
+          HPCX_HCOLL_DIR HPCX_SHARP_DIR HPCX_NVSHMEM_DIR \
+          OMPI_MCA_prefix OMPI_HOME OPAL_LIBDIR \
+          LD_LIBRARY_PATH LIBRARY_PATH
+    mkdir -p /opt/hpcx
+    ldconfig
+}
+
 remove_hpcx_plugins() {
     # REMOVE_HPCX_DIRS can be space-separated or newline-separated
     if [[ -n "${REMOVE_HPCX_DIRS:-}" ]]; then
@@ -239,6 +266,9 @@ build_ompi5() {
         --with-ofi=/usr \
         --with-ucx="${hpcx}/ucx" \
         --with-ucc="${hpcx}/ucc" \
+        --with-pmix=internal \
+        --with-hwloc=internal \
+        --with-libevent=internal \
         --enable-oshmem \
         --with-cuda="${CUDA_DIR}" \
         --with-cuda-libdir="${CUDA_DIR}/lib64/stubs"
@@ -355,10 +385,14 @@ build_nvshmem() {
     GDRCOPY_HOME=/usr/local \
     MPI_HOME=/opt/hpcx/ompi \
     PMIX_HOME=/opt/hpcx/ompi \
+    UCX_HOME=/opt/hpcx/ucx \
     cmake -S "${NVSHMEM_SRC_DIR}" -B "${NVSHMEM_BUILDDIR}" -G Ninja \
+        -DUCX_DIR=/opt/hpcx/ucx/lib/cmake/ucx \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX="${NVSHMEM_PREFIX}" \
-        -DCMAKE_CUDA_ARCHITECTURES="${NVSHMEM_CUDA_ARCH}"
+        -DCMAKE_CUDA_ARCHITECTURES="${NVSHMEM_CUDA_ARCH}" \
+        -DCUDAToolkit_ROOT="${CUDA_DIR}" \
+        -DCUDA_TOOLKIT_ROOT_DIR="${CUDA_DIR}"
 
     cmake --build "${NVSHMEM_BUILDDIR}" -j"$(nproc)"
     cmake --install "${NVSHMEM_BUILDDIR}"
@@ -533,17 +567,19 @@ clean_up() {
     apt-mark unhold libibverbs-dev
 }
 
-main() {
+setup_env() {
     CUDA_DIR="$(detect_cuda_dir)" || die "Could not determine CUDA directory..."
     export CUDA_DIR
     export CUDA_HOME="${CUDA_HOME:-$CUDA_DIR}"
     export CUDA_PATH="${CUDA_PATH:-$CUDA_DIR}"
+}
 
+# Default phase order, used when the script is invoked with no arguments.
+ALL_PHASES=(
     apt_install_build_deps
-
     remove_efa
+    neutralize_base_mpi
     remove_hpcx_plugins
-
     build_xpmem
     build_gdrcopy
     build_cxi_bits
@@ -554,11 +590,28 @@ main() {
     build_ompi5
     build_aws_ofi_nccl
     build_nvshmem
-
     build_nccl_tests
     build_osu
-
     clean_up
+)
+
+main() {
+    setup_env
+
+    local phases=()
+    if [[ $# -eq 0 ]]; then
+        phases=("${ALL_PHASES[@]}")
+    else
+        phases=("$@")
+    fi
+
+    for phase in "${phases[@]}"; do
+        if ! declare -F "$phase" >/dev/null; then
+            die "Unknown phase: $phase"
+        fi
+        echo "==> Running phase: $phase"
+        "$phase"
+    done
 }
 
 main "$@"

@@ -1,0 +1,230 @@
+STEP 1/76: FROM nvcr.io/nvidia/vllm:26.04-py3
+STEP 2/76: SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+--> Using cache 3eb4941725a59174e83ef5284589757f621913e23294180e4b3851e1b8fda42b
+--> 3eb4941725a5
+STEP 3/76: ARG OCI_SOURCE="unknown"
+--> Using cache b402e64acd6751040a1041b48981311d7bff896436d4b5d3f7e223f7282c8166
+--> b402e64acd67
+STEP 4/76: ARG OCI_REVISION="unknown"
+--> Using cache 0ff9bfaef8563e7bad7b6a9620c63587d7ed25cffe47894dc791baafeb0dc745
+--> 0ff9bfaef856
+STEP 5/76: ARG OCI_CREATED="unknown"
+--> Using cache edcea39bd4fcfd36770c98989767c58bbec8457285da4f91267bc396613611ec
+--> edcea39bd4fc
+STEP 6/76: ARG OCI_DESCRIPTION="unknown"
+--> Using cache afe7ffb2cae82e3b584e01c5c635cce01812ebd5d28126f3fa5f2d23f9c3426c
+--> afe7ffb2cae8
+STEP 7/76: ARG CSCS_ALPS_GIT_COMMIT_SHORT="unknown"
+--> Using cache 406be28211e5c6afd1a381a8ae63241d8c67542b9bbde32d2578dabe7db5e9aa
+--> 406be28211e5
+STEP 8/76: LABEL org.opencontainers.image.source="${OCI_SOURCE}"       org.opencontainers.image.revision="${OCI_REVISION}"       org.opencontainers.image.created="${OCI_CREATED}"       org.opencontainers.image.description="${OCI_DESCRIPTION}"       com.cscs.alps.git.repo="${OCI_SOURCE}"       com.cscs.alps.git.commit="${OCI_REVISION}"       com.cscs.alps.git.commit_short="${CSCS_ALPS_GIT_COMMIT_SHORT}"
+--> Using cache 9e46f5d6dc9a0c165ccabb6254dc4a81e6dd7eb3882df6c414b1b91a954ed6ce
+--> 9e46f5d6dc9a
+STEP 9/76: ARG REMOVE_HPCX_DIRS=""
+--> Using cache 2b6c942cf2d372a390921a7bfb50b4734a65385a4368faeaced880b0136f22eb
+--> 2b6c942cf2d3
+STEP 10/76: ARG XPMEM_REF=3bcab55479489fdd93847fa04c58ab16e9c0b3fd
+--> Using cache 64cad7851971f62ba62c6960c04c3d77597864e82b044a936384fec29ac5701e
+--> 64cad7851971
+STEP 11/76: ARG GDRCOPY_VER=2.5.1
+--> Using cache b54a70c916087191e2f7ce8cb6c772e92ef5591f037989e650fd2378fdf74de5
+--> b54a70c91608
+STEP 12/76: ARG CASSINI_HEADERS_VERSION=release/shs-13.0.0
+--> Using cache 707756482808f25271e4555f6d1ec554054990d1a0fc82f5cb167089e29ef092
+--> 707756482808
+STEP 13/76: ARG CXI_DRIVER_VERSION=release/shs-13.0.0
+--> Using cache 96730e0a757f865bcff03123cc6226fb381007d43f531c44b9eaa52cdea79dd1
+--> 96730e0a757f
+STEP 14/76: ARG LIBCXI_VERSION=release/shs-13.0.0
+--> Using cache 9f1da57a9cf4fc8e09d85fe39313eadf297304d5b1d5b507c44f630ec554f395
+--> 9f1da57a9cf4
+STEP 15/76: ARG LIBFABRIC_COMMIT=79fd4514977a8f15844fbe26df9f5930eb96311a
+--> Using cache 306ebeb3807c8933638467c76220bc99fac64ba114bf178321dfd8df9d97cf98
+--> 306ebeb3807c
+STEP 16/76: ARG LIBFABRIC_PATCH="libfabric/prov_cxi_netns_support.79fd451.patch"
+--> Using cache 1b1384200551bab60bc591e3ee483a7cb5175903b7d51b438fc79bb44c5484ed
+--> 1b1384200551
+STEP 17/76: ARG NCCL_VER=2.28.7-1
+--> Using cache 5f588fcccfb7ad5ba51b9437a50dff4feb9b9701f08fd75e8412d9f3cb588df5
+--> 5f588fcccfb7
+STEP 18/76: ARG NCCL_PATCH="nccl/net.cc.2.29.7-1.patch"
+--> Using cache 2d19a04252b64e02c8daef368a628ed3dbb909a593131f3cb75459c3b0c3c4a2
+--> 2d19a04252b6
+STEP 19/76: ARG UCX_VERSION=1.20.0
+--> Using cache 2c610588511913ae1f76a6eacf3b54aa32467e58d2a140f3d767af270e2f9da7
+--> 2c6105885119
+STEP 20/76: ARG UCC_VERSION=1.7.0
+--> Using cache 0223993d0a34be0bf4956d20d2a59186c876e334cf49950d8e55d0c07e0df27a
+--> 0223993d0a34
+STEP 21/76: ARG OMPI_VER=5.0.10
+--> Using cache 90764089d763524f04897e8a4da298f250f1d449797bb663f69349d23cfb842d
+--> 90764089d763
+STEP 22/76: ARG AWS_OFI_NCCL_COMMIT=93fa84ca880325013b2f639356bbb60f075148af
+--> Using cache 272ce0440c448aa37741676d11326896f7929a7e4e793dd5c36d7eba2cfeb5cd
+--> 272ce0440c44
+STEP 23/76: ARG AWS_OFI_NCCL_PATCH=""
+--> Using cache 19f7819e49dd88f676b63b45ec8addc53a5b524452adf622fbd844ed790070a7
+--> 19f7819e49dd
+STEP 24/76: ARG NVSHMEM_VER=3.6.5-0
+--> Using cache 56fd4751eea1d4ecf81415bb45a56408a89d5330dbaf7afb7129e93a5e887e1b
+--> 56fd4751eea1
+STEP 25/76: ARG NVSHMEM_PATCH="nvshmem/requirements-v3.6.5-0.patch"
+--> Using cache 1dd3e2e62824acc460d334c6e0da21c96bfd94e442965c2afd7b6959426f185d
+--> 1dd3e2e62824
+STEP 26/76: ARG NCCL_TESTS_VER=2.18.2
+--> Using cache 6852b2652b2893bef92c12dbbee58cb99fc6f7bc2bd6d21d1365d3ff82da9204
+--> 6852b2652b28
+STEP 27/76: ARG OSU_VERSION=7.5.2
+--> Using cache daa3b612ebaf2527087dc5aa32a19f440bc69570fcc8418617e0e3d65170a978
+--> daa3b612ebaf
+STEP 28/76: COPY Alps-Images/patches/ /opt/alps/patches/
+--> Using cache 01af39982a68a7165929844560b6970936d96e664d2741161106533d640f79cc
+--> 01af39982a68
+STEP 29/76: COPY Alps-Images/common/phases/_helpers.sh /opt/alps/phases/_helpers.sh
+--> Using cache 29ea37cdcd32c6874b7e9f649c558281a9f861ceb50fc2620500adba412e9cf6
+--> 29ea37cdcd32
+STEP 30/76: COPY Alps-Images/common/phases/apt_install_build_deps.sh /opt/alps/phases/
+--> Using cache adc50134d37a0c533094c1223584467ddaf5f9b2aaae77e7c3ce9ec7582b9c95
+--> adc50134d37a
+STEP 31/76: RUN bash /opt/alps/phases/apt_install_build_deps.sh
+--> Using cache d0d95644513cd9426fcde76519baaa41fb2b910e0a75ce388769f0aa50a66b8d
+--> d0d95644513c
+STEP 32/76: COPY Alps-Images/common/phases/remove_efa.sh /opt/alps/phases/
+--> Using cache b7b110c60c2352ae2829966c3397f2be1906ab5ab77759ec2e94ee17b5e6e825
+--> b7b110c60c23
+STEP 33/76: RUN bash /opt/alps/phases/remove_efa.sh
+--> Using cache 53360176302188cec86a6ace529bc45b1a34089fddc1c0d38e923c6400bec5ef
+--> 533601763021
+STEP 34/76: COPY Alps-Images/common/phases/neutralize_base_mpi.sh /opt/alps/phases/
+--> Using cache 5732a985201e54d1929843f94fcd79650d5bcc4c9a10a9af10fd6ce2af3d0e72
+--> 5732a985201e
+STEP 35/76: RUN bash /opt/alps/phases/neutralize_base_mpi.sh
+--> Using cache f368a482ec9b49b71ad3f041986c1d11042b17ac58af231cf6a70889cd84112f
+--> f368a482ec9b
+STEP 36/76: ENV OPAL_PREFIX=
+--> Using cache 6104eb307686e83e5815a97b86707669c147a7a0b47d5e61d24a0e04d3ade026
+--> 6104eb307686
+STEP 37/76: ENV LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib:/usr/local/lib:/usr/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+--> Using cache f2bd5cb014d405f2b436f71b4dad6b0702cc44728dbc2a1b4aba268c98184487
+--> f2bd5cb014d4
+STEP 38/76: ENV LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+--> Using cache c9e076a844467e911eaf19c6a4ba7243a15fc9d66c67863ae3fd85305e6ea2b8
+--> c9e076a84446
+STEP 39/76: COPY Alps-Images/common/phases/remove_hpcx_plugins.sh /opt/alps/phases/
+--> Using cache a226b9581d8d39bea185e54c5b6c6ffd3f004919b607d098f7f4443259ae2a6a
+--> a226b9581d8d
+STEP 40/76: RUN bash /opt/alps/phases/remove_hpcx_plugins.sh
+--> Using cache a12a271cfbb1f2ebdc88f80151d54261d35fa26489f84738cae747a0da497d76
+--> a12a271cfbb1
+STEP 41/76: COPY Alps-Images/common/phases/build_xpmem.sh /opt/alps/phases/
+--> Using cache 5fca4a0d7480bdc851750f8aaf60a481c347cd161a7f65b292cd940837959aa2
+--> 5fca4a0d7480
+STEP 42/76: RUN bash /opt/alps/phases/build_xpmem.sh
+--> Using cache e8d9e6557fb3cac71fde78f54a438827c136721b6ba92d45a86d89ed81b8b59e
+--> e8d9e6557fb3
+STEP 43/76: COPY Alps-Images/common/phases/build_gdrcopy.sh /opt/alps/phases/
+--> Using cache 14991ad0fcd0217f9deb058c6b334a8a094d50164b98e7b6152ea38a91de6819
+--> 14991ad0fcd0
+STEP 44/76: RUN bash /opt/alps/phases/build_gdrcopy.sh
+--> Using cache 39a14752731995af30727881fc6ad22d9f1f6518956078b12351afa8c3310054
+--> 39a147527319
+STEP 45/76: COPY Alps-Images/common/phases/build_cxi_bits.sh /opt/alps/phases/
+--> Using cache ba33e6b997dd3bb1be5cd5e51f2b8f2b7ee3ee384984a06b3406616486b2bc53
+--> ba33e6b997dd
+STEP 46/76: RUN bash /opt/alps/phases/build_cxi_bits.sh
+--> Using cache 1285f43e9d85ec7e0195a4b8725af052b14b9e6f2c30a1c8107260e7ec6de7a1
+--> 1285f43e9d85
+STEP 47/76: COPY Alps-Images/common/phases/build_libfabric.sh /opt/alps/phases/
+--> Using cache 77d1f5a8b46a153a4f82f6dbc6e54392153a1701584cc91c30ec5f94c7464f8e
+--> 77d1f5a8b46a
+STEP 48/76: RUN bash /opt/alps/phases/build_libfabric.sh
+--> Using cache 73fa23b45520428a290418f418022d9347b4dbe51552e1559382cbb7554f7ad2
+--> 73fa23b45520
+STEP 49/76: COPY Alps-Images/common/phases/build_nccl_deb.sh /opt/alps/phases/
+--> Using cache 8a12c9be2d4775ec4ae2deed81b38fa0631e61561519faa83417b8f4250e62b5
+--> 8a12c9be2d47
+STEP 50/76: RUN bash /opt/alps/phases/build_nccl_deb.sh
+--> Using cache 999af9278b1b513547316a43bd37769d8baaa6c619ac9435d53d98ee65b11f6b
+--> 999af9278b1b
+STEP 51/76: COPY Alps-Images/common/phases/build_ucx.sh /opt/alps/phases/
+--> Using cache 64ea641f9cd10e2ab181f82d4cd6a674711f3936b5070c62588f2be71a9075f2
+--> 64ea641f9cd1
+STEP 52/76: RUN bash /opt/alps/phases/build_ucx.sh
+--> Using cache 4ab2aaff8716edfcee730177a0bcbd9dc7d6e8cac202f45a41d3c26224127219
+--> 4ab2aaff8716
+STEP 53/76: COPY Alps-Images/common/phases/build_ucc.sh /opt/alps/phases/
+--> Using cache bffb83c97f919ad0e6c2a2aef798e61e23c0c35f8c3e59c8271b1bdafd51aacb
+--> bffb83c97f91
+STEP 54/76: RUN bash /opt/alps/phases/build_ucc.sh
+--> Using cache 80514c75354a1f454812391f8005f192e94e01588b389ea4c2465fa02c5e8bea
+--> 80514c75354a
+STEP 55/76: COPY Alps-Images/common/phases/build_ompi5.sh /opt/alps/phases/
+--> Using cache 6089759202f3cff7748622083e5e8e1f446e13562f4d5c10c86ca394429366cb
+--> 6089759202f3
+STEP 56/76: RUN bash /opt/alps/phases/build_ompi5.sh
+--> Using cache a51ce2ed61375ead0fa92b84d6ea9ab59ed8b1afcaf9da36c78444f49229a6f0
+--> a51ce2ed6137
+STEP 57/76: COPY Alps-Images/common/phases/build_aws_ofi_nccl.sh /opt/alps/phases/
+--> Using cache bb5da69c68470fc156bfb9c36dd215b4ed58055467737d260122ca83981de134
+--> bb5da69c6847
+STEP 58/76: RUN bash /opt/alps/phases/build_aws_ofi_nccl.sh
+--> Using cache 86a0e5bab2911f85701ffe9012ab48378e6aa3ab7de6cf00348400572889c364
+--> 86a0e5bab291
+STEP 59/76: COPY Alps-Images/common/phases/build_nvshmem.sh /opt/alps/phases/
+--> Using cache 8fdf89a8fe0ebf36f7b26d9b4b7afc63e8ae627aa26b0bd54ad1c3cb2a044720
+--> 8fdf89a8fe0e
+STEP 60/76: RUN bash /opt/alps/phases/build_nvshmem.sh
+--> Using cache 4e97125354281b7f5764ffe028d05e1b90d753d017fbf9fc599c014ad5ec4a55
+--> 4e9712535428
+STEP 61/76: COPY Alps-Images/common/phases/build_nccl_tests.sh /opt/alps/phases/
+--> Using cache 084f1d28e6534831263a49cef781a4c313866b918d4f6e6dcba558b0edc808a3
+--> 084f1d28e653
+STEP 62/76: RUN bash /opt/alps/phases/build_nccl_tests.sh
+--> Using cache ffe89ea442ac07da4ab86ae5707d62b013bea66c22c52e735eaeeb2bc97dc6fc
+--> ffe89ea442ac
+STEP 63/76: COPY Alps-Images/common/phases/build_osu.sh /opt/alps/phases/
+--> Using cache 00cf6abcea663299908445b8bbec173f021259a53d6990cab9ed2c4c75d6bb88
+--> 00cf6abcea66
+STEP 64/76: RUN bash /opt/alps/phases/build_osu.sh
+--> Using cache 5352c31cfc5b6dace036e57b5e5913590827c441ab3f5c8a28a2b2d3747e2d1f
+--> 5352c31cfc5b
+STEP 65/76: COPY Alps-Images/common/phases/clean_up.sh /opt/alps/phases/
+--> Using cache 064ee52a93f60bb98fa275b3d6fc6bc78e252169a94e00c0e030eca51798ef42
+--> 064ee52a93f6
+STEP 66/76: RUN bash /opt/alps/phases/clean_up.sh
+--> Using cache 63c442248fc7981656f30096e0cb50536610b4932f74ced5040d74a6bdd4e6eb
+--> 63c442248fc7
+STEP 67/76: COPY Alps-Images/common/alps-runtime.env /opt/alps/env/alps-runtime.env
+--> Using cache 39c8bae303d1820e330398cac56950f607a5f3bbf6d5dd4bb246fe354b17675f
+--> 39c8bae303d1
+STEP 68/76: RUN set -eux;     chmod 0644 /opt/alps/env/alps-runtime.env;     printf '%s\n'       'if [ -f /opt/alps/env/alps-versions.env ]; then . /opt/alps/env/alps-versions.env; fi'       'if [ -f /opt/alps/env/alps-runtime.env ]; then . /opt/alps/env/alps-runtime.env; fi'       > /etc/profile.d/99-alps-env.sh
+--> Using cache bf19a235c370427e768c4c7fd22cf104311b5657b7f2ae4453a337f53882b71c
+--> bf19a235c370
+STEP 69/76: COPY Alps-Images/common/alps-runtime-warning.txt /opt/alps/env/alps-runtime-warning.txt
+--> Using cache 550694ccb76e3c9e6a2cfaeb6c9a2ea9c4dcad1361e604218ebc2bff2fbfd179
+--> 550694ccb76e
+STEP 70/76: COPY Alps-Images/common/alps-runtime-warning.sh /opt/alps/env/alps-runtime-warning.sh
+--> Using cache 60c923982e80ae7077ed26661370bebade67784ef70ea9905bfb8d37b97d9864
+--> 60c923982e80
+STEP 71/76: COPY Alps-Images/common/alps-runtime-warning.py /opt/alps/env/alps-runtime-warning.py
+--> Using cache cfb02180f5ef0109063f366e58bdc4f04e66185a459cb2a1e6d02884e014c920
+--> cfb02180f5ef
+STEP 72/76: COPY Alps-Images/common/install-alps-runtime-warnings.sh /opt/alps/env/install-alps-runtime-warnings.sh
+--> Using cache f6f3164449b01c7b80120f1e9dd9debc393a27af07c7bce8f5fcd1ca3d746ba7
+--> f6f3164449b0
+STEP 73/76: RUN set -eux;     chmod +x /opt/alps/env/install-alps-runtime-warnings.sh;     /opt/alps/env/install-alps-runtime-warnings.sh
+--> Using cache 09cd420a773c4b434d184e93958b54a6f70195e1ba0791abab67da08417d04a7
+--> 09cd420a773c
+STEP 74/76: ARG NGC_VARIANT_DIR=""
+--> Using cache 2af6711f1d5a6ec60f042e0215087d11f978bab915b57e7fe1a4dded98d2be5a
+--> 2af6711f1d5a
+STEP 75/76: COPY Alps-Images/NGC/${NGC_VARIANT_DIR}/ /opt/alps/ngc-variant/
+--> 3cb5fa89a5d8
+STEP 76/76: RUN set -eux;     if [ -d /opt/alps/ngc-variant/hooks.d ]; then       for f in /opt/alps/ngc-variant/hooks.d/*.sh; do         [ -e "$f" ] || break;         echo "Running variant hook: $f";         chmod +x "$f";         "$f";       done;     else       echo "No variant hooks for NGC_VARIANT_DIR=${NGC_VARIANT_DIR}";     fi
++ '[' -d /opt/alps/ngc-variant/hooks.d ']'
++ echo 'No variant hooks for NGC_VARIANT_DIR='
+No variant hooks for NGC_VARIANT_DIR=
+COMMIT docker.io/schups/alps-vllm:ngc-26.04-py3
+--> 47db7e5aaa46
+Successfully tagged docker.io/schups/alps-vllm:ngc-26.04-py3
+47db7e5aaa461b1442fcc0bedec835a02d97ff2d3f44e438198d87e7bed1584b
